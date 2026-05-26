@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DevOps Assignment</title>
+</head>
+
+<body>
+
+    <h1>DevOps Assignment Dashboard</h1>
+
+    <button onclick="getStats()">Get System Stats</button>
+
+    <h2 id="cpu"></h2>
+    <h2 id="memory"></h2>
+
+    <script>
+
+        async function getStats() {
+
+            const response = await fetch('http://localhost:8000/stats');
+
+            const data = await response.json();
+
+            document.getElementById('cpu').innerText =
+                "CPU Usage: " + data.cpu;
+
+            document.getElementById('memory').innerText =
+                "Memory Usage: " + data.memory;
+        }
+
+    </script>
+
+</body>
+
+</html>
